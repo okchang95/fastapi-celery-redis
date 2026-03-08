@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FastAPI · Celery · Redis</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="badge-row">
+      <span class="badge">FastAPI</span>
+      <span class="badge">Celery</span>
+      <span class="badge">Redis</span>
+    </div>
+    <h1>백그라운드 작업 <span>모니터</span></h1>
+    <p class="subtitle">비동기 태스크를 생성하고 실시간으로 상태를 확인합니다.</p>
+  </header>
+
+  <!-- Create -->
+  <div class="card">
+    <div class="card-title">태스크 생성</div>
+    <div class="create-row">
+      <p class="create-desc">
+        버튼을 누르면 10초짜리 <code>sleep_task</code>가 Celery 워커로 전달됩니다.
+      </p>
+      <button class="btn-primary" id="createBtn" onclick="createTask()">
+        + 새 작업 생성
+      </button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num" id="cnt-total">0</div>
+      <div class="stat-label">전체</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num num-pending" id="cnt-pending">0</div>
+      <div class="stat-label">Pending</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num num-started" id="cnt-started">0</div>
+      <div class="stat-label">Started</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num num-success" id="cnt-success">0</div>
+      <div class="stat-label">Success</div>
+    </div>
+  </div>
+
+  <!-- Task List -->
+  <div class="card">
+    <div class="table-header">
+      <div class="card-title" style="margin:0">작업 목록</div>
+      <div style="display:flex;gap:.5rem;align-items:center">
+        <span class="pulse"><span class="pulse-dot"></span>자동 갱신</span>
+        <button class="btn-ghost" onclick="clearDone()">완료 정리</button>
+      </div>
+    </div>
+
+    <div id="taskList">
+      <div class="empty">
+        <div class="empty-icon">📭</div>
+        <p>아직 생성된 작업이 없습니다.<br>위 버튼을 눌러 첫 작업을 시작해보세요.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast">
+  <div id="toast-msg"></div>
+  <div class="toast-id" id="toast-id"></div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
